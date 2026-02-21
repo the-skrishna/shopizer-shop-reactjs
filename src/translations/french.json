@@ -154,5 +154,13 @@
   "Your rating": "Votre note",
   "Message": "Un message",
   "Submit": "Soumettre",
-  "No items found in reviews": "Aucun article trouvé dans les avis"
+  "No items found in reviews": "Aucun article trouvé dans les avis",
+  "Wishlist": "Liste de souhaits",
+  "Your wishlist items": "Articles de votre liste de souhaits",
+  "No items found in wishlist": "Aucun article trouvé dans la liste de souhaits",
+  "Save for Later": "Enregistrer pour plus tard",
+  "Move to Cart": "Ajouter au panier",
+  "Remove": "Supprimer",
+  "Please login to view your wishlist": "Veuillez vous connecter pour voir votre liste de souhaits",
+  "Add to Wishlist": "Ajouter à la liste de souhaits"
 }

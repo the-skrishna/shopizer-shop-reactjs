@@ -156,5 +156,13 @@
   "Your rating": "Your rating",
   "Message": "Message",
   "Submit": "Submit",
-  "No items found in reviews": "No items found in reviews"
+  "No items found in reviews": "No items found in reviews",
+  "Wishlist": "Wishlist",
+  "Your wishlist items": "Your wishlist items",
+  "No items found in wishlist": "No items found in wishlist",
+  "Save for Later": "Save for Later",
+  "Move to Cart": "Move to Cart",
+  "Remove": "Remove",
+  "Please login to view your wishlist": "Please login to view your wishlist",
+  "Add to Wishlist": "Add to Wishlist"
 }

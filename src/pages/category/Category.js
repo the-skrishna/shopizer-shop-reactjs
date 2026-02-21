@@ -19,7 +19,7 @@ import { multilanguage } from "redux-multilanguage";
 import { setCategoryID } from "../../redux/actions/productActions";
 import ReactPaginate from 'react-paginate';
 
-const Category = ({ setCategoryID, isLoading, strings, location, defaultStore, currentLanguageCode, categoryID, setLoader, }) => {
+const Category = ({ setCategoryID, isLoading, strings, location, match, defaultStore, currentLanguageCode, categoryID, setLoader, }) => {
     const [layout, setLayout] = useState('grid three-column');
     const history = useHistory();
     // const [sortType, setSortType] = useState('');
@@ -42,6 +42,39 @@ const Category = ({ setCategoryID, isLoading, strings, location, defaultStore, c
     // const [sortedProducts, setSortedProducts] = useState([]);
 
     const { pathname } = location;
+    const urlCategoryId = match.params.id;
+
+    useEffect(() => {
+        const fetchCategoryByUrl = async () => {
+            if (!urlCategoryId) return;
+            
+            // If urlCategoryId is numeric, use it directly
+            if (!isNaN(urlCategoryId)) {
+                if (urlCategoryId !== categoryID) {
+                    setCategoryID(urlCategoryId);
+                }
+                return;
+            }
+            
+            // Otherwise, fetch categories and find by friendlyUrl
+            try {
+                const action = `${constant.ACTION.CATEGORY}?store=${defaultStore}&lang=${currentLanguageCode}`;
+                const response = await WebService.get(action);
+                if (response && response.categories) {
+                    const category = response.categories.find(
+                        cat => cat.description.friendlyUrl === urlCategoryId
+                    );
+                    if (category && category.id !== categoryID) {
+                        setCategoryID(category.id);
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching category:', error);
+            }
+        };
+        
+        fetchCategoryByUrl();
+    }, [urlCategoryId, categoryID, setCategoryID, defaultStore, currentLanguageCode]);
 
     const getLayout = (layout) => {
         setLayout(layout)

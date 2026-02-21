@@ -12,11 +12,8 @@ const ProductGridListSingle = ({
   product,
   // currency,
   addToCart,
-  // addToWishlist,
-  // addToCompare,
+  addToWishlist,
   cartItem,
-  // wishlistItem,
-  // compareItem,
   sliderClassName,
   spaceBottomClass,
   setProductID,
@@ -82,6 +79,16 @@ const ProductGridListSingle = ({
                 }
 
               </div>
+              {userData && addToWishlist &&
+                <div className="pro-same-action pro-wishlist">
+                  <button
+                    title="Add to wishlist"
+                    onClick={() => addToWishlist(product, addToast, cartItem, defaultStore, userData)}
+                  >
+                    <i className="pe-7s-like" />
+                  </button>
+                </div>
+              }
               <div className="pro-same-action pro-quickview">
                 <button onClick={() => setModalShow(true)} title="Quick View">
                   <i className="pe-7s-look" />
@@ -207,7 +214,16 @@ const ProductGridListSingle = ({
 
                     {/* )} */}
                   </div>
-
+                  {userData && addToWishlist &&
+                    <div className="shop-list-wishlist ml-10">
+                      <button
+                        title="Add to wishlist"
+                        onClick={() => addToWishlist(product, addToast, cartItem, defaultStore, userData)}
+                      >
+                        <i className="pe-7s-like" />
+                      </button>
+                    </div>
+                  }
 
                 </div>
               </div>
@@ -224,7 +240,7 @@ const ProductGridListSingle = ({
         finalproductprice={finalProductPrice}
         finaldiscountedprice={finalDiscountedPrice}
         addtocart={addToCart}
-
+        addtowishlist={addToWishlist}
         cartData={cartItem}
         userData={userData}
         addtoast={addToast}

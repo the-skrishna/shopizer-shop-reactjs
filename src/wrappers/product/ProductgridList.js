@@ -2,11 +2,13 @@ import PropTypes from "prop-types";
 import React, { Fragment } from "react";
 import { connect } from "react-redux";
 import { addToCart } from "../../redux/actions/cartActions";
+import { addToWishlist } from "../../redux/actions/wishlistActions";
 import ProductGridListSingle from "../../components/product/ProductGridListSingle";
 import { isValidObject } from "../../util/helper";
 const ProductGrid = ({
   products,
   addToCart,
+  addToWishlist,
   cartItems,
   sliderClassName,
   spaceBottomClass,
@@ -23,6 +25,7 @@ const ProductGrid = ({
             product={product}
             strings={strings}
             addToCart={addToCart}
+            addToWishlist={addToWishlist}
             cartItem={cartItems}
             userData={userData}
             key={product.id}
@@ -73,12 +76,10 @@ const mapDispatchToProps = dispatch => {
         )
       );
     },
-    // addToWishlist: (item, addToast) => {
-    //   dispatch(addToWishlist(item, addToast));
-    // },
-    // addToCompare: (item, addToast) => {
-    //   dispatch(addToCompare(item, addToast));
-    // }
+    addToWishlist: (item, addToast, cartData, defaultStore, userData) => {
+      let cartCode = cartData && cartData.code ? cartData.code : null;
+      dispatch(addToWishlist(item.sku, addToast, cartCode, defaultStore, userData));
+    }
   };
 };
 

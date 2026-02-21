@@ -4,18 +4,14 @@ import { connect } from "react-redux";
 // import { getProducts } from "../../helpers/product";
 import ProductGridSingle from "../../components/product/ProductGridSingle";
 import { addToCart } from "../../redux/actions/cartActions";
-// import { addToWishlist } from "../../redux/actions/wishlistActions";
-// import { addToCompare } from "../../redux/actions/compareActions";
+import { addToWishlist } from "../../redux/actions/wishlistActions";
 import { isValidObject } from "../../util/helper";
 const ProductGrid = ({
   products,
   currency,
   addToCart,
-  // addToWishlist,
-  // addToCompare,
+  addToWishlist,
   cartData,
-  // wishlistItems,
-  // compareItems,
   sliderClassName,
   spaceBottomClass,
   colorClass,
@@ -35,7 +31,7 @@ const ProductGrid = ({
             addToCart={addToCart}
             cartData={cartData}
             userData={userData}
-            // addToWishlist={addToWishlist}
+            addToWishlist={addToWishlist}
             // addToCompare={addToCompare}
             // cartItem={cartItems}
             // cartItems.filter((cartItem) => cartItem.id === product.id)[0]
@@ -116,12 +112,10 @@ const mapDispatchToProps = (dispatch) => {
         )
       );
     },
-    // addToWishlist: (item, addToast) => {
-    //   dispatch(addToWishlist(item, addToast));
-    // },
-    // addToCompare: (item, addToast) => {
-    //   dispatch(addToCompare(item, addToast));
-    // }
+    addToWishlist: (item, addToast, cartData, defaultStore, userData) => {
+      let cartCode = cartData && cartData.code ? cartData.code : null;
+      dispatch(addToWishlist(item.sku, addToast, cartCode, defaultStore, userData));
+    }
   };
 };
 

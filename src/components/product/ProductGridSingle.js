@@ -10,11 +10,8 @@ const ProductGridSingleTwo = ({
   product,
   // currency,
   addToCart,
-  // addToWishlist,
-  // addToCompare,
+  addToWishlist,
   cartData,
-  // wishlistItem,
-  // compareItem,
   sliderClassName,
   spaceBottomClass,
   colorClass,
@@ -136,20 +133,16 @@ const ProductGridSingleTwo = ({
                   )}
               </div>
             </div>
-            {/* <div className="pro-wishlist-2">
-              <button
-                className={wishlistItem !== undefined ? "active" : ""}
-                disabled={wishlistItem !== undefined}
-                title={
-                  wishlistItem !== undefined
-                    ? "Added to wishlist"
-                    : "Add to wishlist"
-                }
-                onClick={() => addToWishlist(product, addToast)}
-              >
-                <i className="fa fa-heart-o" />
-              </button>
-            </div> */}
+            {userData &&
+              <div className="pro-wishlist-2">
+                <button
+                  title="Add to wishlist"
+                  onClick={() => addToWishlist(product, addToast, cartData, defaultStore, userData)}
+                >
+                  <i className="fa fa-heart-o" />
+                </button>
+              </div>
+            }
           </div>
         </div>
       </div>
@@ -167,10 +160,9 @@ const ProductGridSingleTwo = ({
         // wishlistitem={wishlistItem}
         // compareitem={compareItem}
         addtocart={addToCart}
-
+        addtowishlist={addToWishlist}
         cartData={cartData}
         userData={userData}
-        // addtocompare={addToCompare}
         addtoast={addToast}
       />
     </Fragment >

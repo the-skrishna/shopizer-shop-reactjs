@@ -43,14 +43,7 @@ export const addToCart = (item, addToast, cartId, quantityCount, defaultStore, u
       if (response) {
         dispatch(setShopizerCartID(response.code))
         dispatch(setLoader(false))
-        if (userData) {
-          setTimeout(() => {
-            dispatch(getCart(response.code, userData));
-          }, 2000);
-
-        } else {
-          dispatch(getCart(response.code, userData));
-        }
+        dispatch(getCart(response.code, userData));
         if (addToast) {
           addToast(message, { appearance: "success", autoDismiss: true });
         }

@@ -6,6 +6,7 @@ import MenuCart from "./sub-components/MenuCart";
 import { deleteFromCart, deleteAllFromCart } from "../../redux/actions/cartActions";
 import { setUser } from "../../redux/actions/userAction";
 import { getCart } from "../../redux/actions/cartActions";
+import { getWishlist, clearWishlist } from "../../redux/actions/wishlistActions";
 import { setLocalData, getLocalData } from '../../util/helper';
 import { multilanguage } from "redux-multilanguage";
 import IdleTimer from 'react-idle-timer';
@@ -15,15 +16,17 @@ const IconGroup = ({
   // currency,
   cartData,
   cartCount,
-  // wishlistData,
+  wishlistCount,
   // compareData,
   deleteFromCart,
   iconWhiteClass,
   userData,
   setUser,
   deleteAllFromCart,
+  clearWishlist,
   strings,
-  getCart
+  getCart,
+  getWishlist
 }) => {
   const pathname = useRouteMatch();
   const history = useHistory();
@@ -49,6 +52,7 @@ const IconGroup = ({
     // }
     if (userData) {
       getProfile()
+      getWishlist()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps 
   }, [])
@@ -79,6 +83,7 @@ const IconGroup = ({
     setUser('')
     setLocalData('token', '')
     deleteAllFromCart()
+    clearWishlist()
   }
   const onAction = (e) => {
     setLocalData('session', new Date())
@@ -216,6 +221,9 @@ const IconGroup = ({
                   <Link to={"/my-account"}>{strings["My Account"]}</Link>
                 </li>
                 <li>
+                  <Link to={"/wishlist"}>{strings["Wishlist"]}</Link>
+                </li>
+                <li>
                   <Link to={"/recent-order"}>{strings["Recent Orders"]}</Link>
                 </li>
                 <li>
@@ -234,14 +242,16 @@ const IconGroup = ({
           </span>
         </Link>
       </div> */}
-      {/* <div className="same-style header-wishlist">
-        <Link to={process.env.PUBLIC_URL + "/wishlist"}>
-          <i className="pe-7s-like" />
-          <span className="count-style">
-            {wishlistData && wishlistData.length ? wishlistData.length : 0}
-          </span>
-        </Link>
-      </div> */}
+      {userData &&
+        <div className="same-style header-wishlist">
+          <Link to={process.env.PUBLIC_URL + "/wishlist"}>
+            <i className="pe-7s-like" />
+            <span className="count-style">
+              {wishlistCount || 0}
+            </span>
+          </Link>
+        </div>
+      }
       {
         pathname.url !== '/checkout' &&
         <div className="same-style cart-wrap d-none d-lg-block">
@@ -289,6 +299,7 @@ const mapStateToProps = state => {
   return {
     cartData: state.cartData.cartItems,
     cartCount: state.cartData.cartCount,
+    wishlistCount: state.wishlistData.wishlistCount,
     userData: state.userData.userData
   };
 };
@@ -304,8 +315,14 @@ const mapDispatchToProps = dispatch => {
     deleteAllFromCart: () => {
       dispatch(deleteAllFromCart())
     },
+    clearWishlist: () => {
+      dispatch(clearWishlist())
+    },
     getCart: (cartID, userData) => {
       dispatch(getCart(cartID, userData));
+    },
+    getWishlist: () => {
+      dispatch(getWishlist())
     }
   };
 };

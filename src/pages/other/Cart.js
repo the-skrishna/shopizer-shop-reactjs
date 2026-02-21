@@ -19,6 +19,7 @@ import {
   // cartItemStock,
   // deleteAllFromCart
 } from "../../redux/actions/cartActions";
+import { saveForLater } from "../../redux/actions/wishlistActions";
 import Layout from "../../layouts/Layout";
 import Breadcrumb from "../../wrappers/breadcrumb/Breadcrumb";
 import constant from '../../util/constant';
@@ -78,6 +79,7 @@ const Cart = ({
   increaseQuantity,
   getValue,
   deleteFromCart,
+  saveForLater,
   countryData,
   stateData,
   getState,
@@ -85,7 +87,8 @@ const Cart = ({
   merchant,
   isLoading,
   setLoader,
-  cartCount
+  cartCount,
+  userData
   // deleteAllFromCart,
 
 }) => {
@@ -298,6 +301,15 @@ const Cart = ({
                                 </td>
 
                                 <td className="product-remove">
+                                  {userData &&
+                                    <button
+                                      onClick={() => saveForLater(cartItem.sku, addToast, cartItems.code, userData)}
+                                      title={strings["Save for Later"]}
+                                      style={{ marginRight: 8 }}
+                                    >
+                                      <i className="fa fa-heart-o"></i>
+                                    </button>
+                                  }
                                   <button onClick={() => deleteFromCart(cartItems.code, cartItem, defaultStore, addToast)}> <i className="fa fa-times"></i> </button>
                                 </td>
                               </tr>
@@ -516,14 +528,14 @@ Cart.propTypes = {
 
 const mapStateToProps = state => {
   return {
-
     cartCount: state.cartData.cartCount,
     cartID: state.cartData.cartID,
     defaultStore: state.merchantData.defaultStore,
     countryData: state.userData.country,
     stateData: state.userData.state,
     merchant: state.merchantData.merchant,
-    isLoading: state.loading.isLoading
+    isLoading: state.loading.isLoading,
+    userData: state.userData.userData
   };
 };
 
@@ -563,6 +575,9 @@ const mapDispatchToProps = dispatch => {
     // },
     deleteFromCart: (cartId, item, defaultStore, addToast) => {
       dispatch(deleteFromCart(cartId, item, defaultStore, addToast));
+    },
+    saveForLater: (sku, addToast, cartID, userData) => {
+      dispatch(saveForLater(sku, addToast, cartID, userData));
     },
     getState: (code) => {
       dispatch(getState(code));

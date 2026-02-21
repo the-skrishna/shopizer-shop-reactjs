@@ -5,8 +5,7 @@ import { connect } from "react-redux";
 // import { getProductCartQuantity } from "../../helpers/product";
 import { isValidObject } from "../../util/helper";
 import { addToCart } from "../../redux/actions/cartActions";
-// import { addToWishlist } from "../../redux/actions/wishlistActions";
-// import { addToCompare } from "../../redux/actions/compareActions";
+import { addToWishlist } from "../../redux/actions/wishlistActions";
 // import Rating from "./sub-components/ProductRating";
 import StarRatings from 'react-star-ratings';
 import WebService from '../../util/webService';
@@ -19,17 +18,14 @@ const ProductDescriptionInfo = ({
   finalDiscountedPrice,
   finalProductPrice,
   cartItems,
-  // wishlistItem,
-  // compareItem,
   addToast,
   addToCart,
+  addToWishlist,
   setLoader,
   productID,
   defaultStore,
   userData,
   strings
-  // addToWishlist,
-  // addToCompare
 }) => {
   const [discountedPrice, setDiscountedPrice] = useState(finalDiscountedPrice)
   const [productPrice, setProductPrice] = useState(finalProductPrice)
@@ -308,34 +304,16 @@ const ProductDescriptionInfo = ({
                 <button disabled>{strings["Out of Stock"]}</button>
               )}
           </div>
-          {/* <div className="pro-details-wishlist">
-            <button
-              className={wishlistItem !== undefined ? "active" : ""}
-              disabled={wishlistItem !== undefined}
-              title={
-                wishlistItem !== undefined
-                  ? "Added to wishlist"
-                  : "Add to wishlist"
-              }
-              onClick={() => addToWishlist(product, addToast)}
-            >
-              <i className="pe-7s-like" />
-            </button>
-          </div>
-          <div className="pro-details-compare">
-            <button
-              className={compareItem !== undefined ? "active" : ""}
-              disabled={compareItem !== undefined}
-              title={
-                compareItem !== undefined
-                  ? "Added to compare"
-                  : "Add to compare"
-              }
-              onClick={() => addToCompare(product, addToast)}
-            >
-              <i className="pe-7s-shuffle" />
-            </button>
-          </div> */}
+          {userData &&
+            <div className="pro-details-wishlist">
+              <button
+                title={strings["Add to Wishlist"]}
+                onClick={() => addToWishlist(product, addToast, cartItems, defaultStore, userData)}
+              >
+                <i className="pe-7s-like" />
+              </button>
+            </div>
+          }
         </div>
         // )
       }
@@ -471,12 +449,10 @@ const mapDispatchToProps = dispatch => {
         )
       );
     },
-    // addToWishlist: (item, addToast) => {
-    //   dispatch(addToWishlist(item, addToast));
-    // },
-    // addToCompare: (item, addToast) => {
-    //   dispatch(addToCompare(item, addToast));
-    // }
+    addToWishlist: (item, addToast, cartData, defaultStore, userData) => {
+      let cartCode = cartData && cartData.code ? cartData.code : null;
+      dispatch(addToWishlist(item.sku, addToast, cartCode, defaultStore, userData));
+    }
   };
 };
 

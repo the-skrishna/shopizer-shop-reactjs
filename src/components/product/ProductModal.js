@@ -34,8 +34,7 @@ function ProductModal(props, strings) {
   // const compareItem = props.compareitem;
 
   const addToCart = props.addtocart;
-  // const addToWishlist = props.addtowishlist;
-  // const addToCompare = props.addtocompare;
+  const addToWishlist = props.addtowishlist;
 
   const addToast = props.addtoast;
   // const cartItems = props.cartitems;
@@ -412,20 +411,16 @@ function ProductModal(props, strings) {
                           <button disabled>Out of Stock</button>
                         )}
                     </div>
-                    {/* <div className="pro-details-wishlist">
+                    {userData && addToWishlist &&
+                      <div className="pro-details-wishlist">
                         <button
-                          className={wishlistItem !== undefined ? "active" : ""}
-                          disabled={wishlistItem !== undefined}
-                          title={
-                            wishlistItem !== undefined
-                              ? "Added to wishlist"
-                              : "Add to wishlist"
-                          }
-                          onClick={() => addToWishlist(product, addToast)}
+                          title="Add to wishlist"
+                          onClick={() => addToWishlist(product, addToast, cartData, defaultStore, userData)}
                         >
                           <i className="pe-7s-like" />
                         </button>
-                      </div> */}
+                      </div>
+                    }
                     {/* <div className="pro-details-compare">
                         <button
                           className={compareItem !== undefined ? "active" : ""}

@@ -510,6 +510,13 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
 
     if( !cartID ) {
       history.push("/");
+      return;
+    }
+
+    if (!selectedOptions) {
+      setLoader(false);
+      addToast("Please select a shipping method", { appearance: "error", autoDismiss: true });
+      return;
     }
 
     let card = elements.getElement(CardElement);
@@ -540,13 +547,13 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
     if (userData) {
       action = constant.ACTION.AUTH + constant.ACTION.CART + cartID + '/' + constant.ACTION.CHECKOUT
       param = {
-        "shippingQuote": selectedOptions,
+        "shippingQuote": selectedOptions ? {"optionId": selectedOptions} : null,
         "currency": merchant.currency,
         "payment": {
           "paymentType": "CREDITCARD",
           "transactionType": "CAPTURE",
           "paymentModule": "stripe",
-          "paymentToken": result.token,
+          "paymentToken": result,
           "amount": shippingQuote[shippingQuote.length - 1].value
         }
       }
@@ -603,13 +610,13 @@ const Checkout = ({shipStateData, isLoading, currentLanguageCode, merchant, stri
         customer['repeatPassword'] = data.repeatPassword;
       }
       param = {
-        "shippingQuote": selectedOptions,
+        "shippingQuote": selectedOptions ? {"optionId": selectedOptions} : null,
         "currency": merchant.currency,
         "payment": {
           "paymentType": "CREDITCARD",
           "transactionType": "CAPTURE",
           "paymentModule": "stripe",
-          "paymentToken": result.token,
+          "paymentToken": result,
           "amount": shippingQuote[shippingQuote.length - 1].value
         },
         "customer": customer
